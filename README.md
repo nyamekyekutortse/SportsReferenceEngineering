@@ -27,10 +27,10 @@ Input JSON should follow this structure:
 
 ## Sample Datasets
 
-- **Sample 1** - NL 1947 (8 teams)
+- **Sample 1** - Sports Reference Data (8 teams)
 - **Sample 2** - FedBall 2025 (10 teams)
 - **Sample 3** - NOVACL (15 teams)
-- **Sample 4** - NL Central 2024 (5 teams)
+- **Sample 4** - Generic Sample (5 teams)
 
 ## Files
 
