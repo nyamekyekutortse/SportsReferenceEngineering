@@ -1,0 +1,236 @@
+:root {
+    --text-color: #ffffff;
+    --text-color-secondary: rgba(255, 255, 255, 0.85);
+    --surface-ground: #121212;
+    --surface-card: #1e1e1e;
+    --surface-border: rgba(255, 255, 255, 0.1);
+    --primary-color: #60a5fa;
+    --transition-duration: 0.2s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 14px;
+    line-height: 1.2;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    color: var(--text-color);
+    background-color: var(--surface-ground);
+    padding: 2rem;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.header .subtitle {
+    color: var(--text-color-secondary);
+}
+
+.header .author {
+    color: var(--text-color-secondary);
+    margin-top: 0.5rem;
+}
+
+section {
+    background: var(--surface-card);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--surface-border);
+}
+
+section h2 {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.input-group {
+    margin-bottom: 1rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--text-color-secondary);
+}
+
+.input-group input[type="file"],
+.input-group select {
+    width: 100%;
+    padding: 0.5rem;
+    background: var(--surface-ground);
+    border: 1px solid var(--surface-border);
+    border-radius: 4px;
+    color: var(--text-color);
+}
+
+.divider {
+    text-align: center;
+    color: var(--text-color-secondary);
+    margin: 1rem 0;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-color-secondary);
+}
+
+#process-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--primary-color);
+    color: #000;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity var(--transition-duration);
+}
+
+#process-btn:hover {
+    opacity: 0.9;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.metric-item {
+    text-align: center;
+}
+
+.metric-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-color-secondary);
+    text-transform: uppercase;
+}
+
+.metric-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.table-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.table-navigation button {
+    padding: 0.5rem 1rem;
+    background: var(--surface-ground);
+    border: 1px solid var(--surface-border);
+    border-radius: 4px;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.table-navigation button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.table-indicator {
+    color: var(--text-color-secondary);
+}
+
+.output {
+    flex-direction: column;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-bottom: 1rem;
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-container th,
+.table-container td {
+    padding: 0.5rem;
+    text-align: center;
+    border: 1px solid var(--surface-border);
+}
+
+.table-container th {
+    background: var(--surface-ground);
+}
+
+.table-container td.self-matchup {
+    color: var(--text-color-secondary);
+}
+
+.table-container td.positive {
+    color: #4ade80;
+}
+
+.table-container td.negative {
+    color: #f87171;
+}
+
+.legend {
+    color: var(--text-color-secondary);
+    font-size: 0.875rem;
+}
+
+.legend h3 {
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.legend ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    list-style: none;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 1rem;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+

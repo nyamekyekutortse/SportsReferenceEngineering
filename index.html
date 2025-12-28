@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Head-to-Head Matrix Generator | Nyamekye Kutortse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Head-to-Head Matrix Generator</h1>
+            <p class="subtitle">Transform team matchup data into interactive analytical tables</p>
+            <p class="author">Solution by <strong><a href="https://nana.kutortse.com">Nyamekye Kutortse</a></strong></p>
+        </header>
+
+        <!-- 
+            Step 0: Preparation and User Accommodations
+            This section handles user preferences before processing begins.
+            - ?WinTable: Included only if the user specifically requests a standalone win record
+            - ?LossTable: Included only if the user specifically requests a standalone loss record  
+            - AugmentedMatrix: Always provided (contains net differential)
+        -->
+        <section class="input-controls">
+            <h2>Data Source</h2>
+            
+            <div class="input-group">
+                <label for="file-upload">Upload JSON File:</label>
+                <input type="file" id="file-upload" accept=".json">
+            </div>
+
+            <div class="divider">— OR —</div>
+
+            <div class="input-group">
+                <label for="sample-select">Select Sample Dataset:</label>
+                <select id="sample-select">
+                    <option value="">-- Choose a sample --</option>
+                </select>
+            </div>
+
+            <h2>Output Options</h2>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="show-wins" checked>
+                    Show Wins Table
+                </label>
+                <label>
+                    <input type="checkbox" id="show-losses" checked>
+                    Show Losses Table
+                </label>
+                <label>
+                    <input type="checkbox" id="show-augmented" checked disabled>
+                    Show Augmented Table (Net Differential) — Always included
+                </label>
+            </div>
+
+            <button id="process-btn" type="button">Generate Matrix</button>
+        </section>
+
+        <!-- Processing metrics displayed after the three-step calculation completes -->
+        <section class="metrics" id="metrics-section" style="display: none;">
+            <h2>Processing Metrics</h2>
+            <div class="metrics-grid">
+                <div class="metric-item">
+                    <span class="metric-label">Teams Found:</span>
+                    <span class="metric-value" id="metric-teams">0</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Total Matchups:</span>
+                    <span class="metric-value" id="metric-matchups">0</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Processing Time:</span>
+                    <span class="metric-value" id="metric-time">0ms</span>
+                </div>
+                <div class="metric-item">
+                    <span class="metric-label">Tables Generated:</span>
+                    <span class="metric-value" id="metric-tables">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            Step 3: Rendering the Final Result
+            The output displays a clean, augmented matrix where the user can see 
+            a team's win-loss record alongside their numerical standing against 
+            specific opponents. Navigation allows cycling through requested tables.
+        -->
+        <section class="output" id="output-section" style="display: flex;">
+            <h2>Generated Matrices</h2>
+            
+            <div class="table-navigation">
+                <button id="prev-table" type="button" disabled>&larr; Previous</button>
+                <span class="table-indicator">
+                    <span id="current-table-name">Augmented Table</span>
+                    (<span id="current-table-num">1</span> of <span id="total-tables">1</span>)
+                </span>
+                <button id="next-table" type="button" disabled>Next &rarr;</button>
+            </div>
+
+            <div class="table-container" id="table-container"></div>
+
+            <div class="legend">
+                <h3>Reading the Matrix</h3>
+                <ul>
+                    <li><strong>W-L</strong>: Wins - Losses (row team vs column team)</li>
+                    <li><strong>Net</strong>: Win differential (positive = winning record, negative = losing record)</li>
+                    <li><strong>--</strong>: Self-matchup placeholder</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <script src="processor.js"></script>
+</body>
+</html>
