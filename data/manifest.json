@@ -1,6 +1,6 @@
-[
+e[
     { "file": "sample1.json", "label": "Sports Reference (8 teams)" },
     { "file": "sample2.json", "label": "FedBall 2025 (10 teams)" },
     { "file": "sample3.json", "label": "NOVACL (15 teams)" },
-    { "file": "sample4.json", "label": "NL Central 2024 (5 teams)" }
+    { "file": "sample4.json", "label": "Generic Dataset (5 teams)" }
 ]
